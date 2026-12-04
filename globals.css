@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #123b70;
+  --color-brand-2: #2878d0;
+  --color-brand-dark: #0c2a50;
+  --color-surface: #f1f5f9;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --font-scale: 1;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--color-brand-2);
+  outline-offset: 2px;
+}
+
+/* Contraste elevado */
+html.hc {
+  --color-brand: #000000;
+  --color-brand-2: #0033cc;
+  --color-brand-dark: #000000;
+  --color-surface: #ffffff;
+}
+html.hc body {
+  background: #ffffff;
+  color: #000000;
+}
+html.hc .hc-border {
+  border-color: #000000 !important;
+  border-width: 2px !important;
+}
+html.hc a {
+  text-decoration: underline;
+}
+
+/* Modo de baixo consumo de dados */
+html.low-data .decorative {
+  display: none !important;
+}
+html.low-data img:not(.essential) {
+  display: none !important;
+}
+html.low-data * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  background: #ffffff;
+  color: var(--color-brand);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: 2px solid #123b70 !important;
+  }
+}
